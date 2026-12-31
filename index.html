@@ -1,0 +1,480 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#170b27">
+<title>For Iffy my Baby 💜</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #170b27;
+  color: #f9efff;
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  color: #d8b5ff;
+  opacity: .5;
+  animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .15; transform: scale(.7); }
+  to { opacity: .8; transform: scale(1.2); }
+}
+
+.screen {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+}
+
+#intro {
+  flex-direction: column;
+  text-align: center;
+  transition: opacity .8s, transform .8s;
+}
+
+.small-label {
+  color: #c7a2e8;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-size: 10px;
+  margin-bottom: 28px;
+}
+
+.intro-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(34px, 8vw, 55px);
+  font-weight: 500;
+  line-height: 1.2;
+  margin-bottom: 15px;
+}
+
+.intro-title span {
+  color: #d6a9ff;
+  font-style: italic;
+}
+
+.intro-sub {
+  color: #b9a5c9;
+  font-size: 13px;
+  margin-bottom: 55px;
+}
+
+.envelope {
+  width: 210px;
+  height: 145px;
+  position: relative;
+  cursor: pointer;
+  perspective: 700px;
+  margin-bottom: 35px;
+  filter: drop-shadow(0 12px 30px #0008);
+}
+
+.env-back {
+  position: absolute;
+  inset: 0;
+  background: #8f5ab6;
+  border-radius: 5px;
+}
+
+.env-paper {
+  position: absolute;
+  background: #fff6ff;
+  color: #70428c;
+  width: 180px;
+  height: 125px;
+  left: 15px;
+  top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  transition: transform 1s;
+}
+
+.env-front {
+  position: absolute;
+  inset: 0;
+  background: #aa76cf;
+  clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+}
+
+.env-flap {
+  position: absolute;
+  inset: 0;
+  background: #c08be0;
+  clip-path: polygon(0 0, 100% 0, 50% 60%);
+  transform-origin: top;
+  transition: transform .8s;
+  z-index: 3;
+}
+
+.envelope.open .env-flap {
+  transform: rotateX(180deg);
+}
+
+.envelope.open .env-paper {
+  transform: translateY(-75px);
+  transition-delay: .4s;
+}
+
+.heart-seal {
+  position: absolute;
+  z-index: 4;
+  top: 60px;
+  left: 88px;
+  color: white;
+  font-size: 30px;
+  transition: opacity .3s;
+}
+
+.envelope.open .heart-seal {
+  opacity: 0;
+}
+
+.open-btn {
+  background: #c49be3;
+  border: none;
+  border-radius: 40px;
+  padding: 15px 32px;
+  color: #241032;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  box-shadow: 0 5px 25px #b783d544;
+  transition: transform .2s, background .2s;
+}
+
+.open-btn:hover {
+  transform: translateY(-3px);
+  background: #e1c2fa;
+}
+
+.hint {
+  color: #9f88af;
+  font-size: 11px;
+  margin-top: 16px;
+}
+
+/* LETTER */
+
+#letter {
+  display: none;
+  align-items: flex-start;
+  padding: 75px 20px 100px;
+}
+
+.letter-wrap {
+  max-width: 650px;
+  width: 100%;
+  margin: auto;
+}
+
+.letter-header {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.letter-header .small-label {
+  margin-bottom: 18px;
+}
+
+.letter-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(35px, 8vw, 52px);
+  font-weight: 500;
+  color: #e2c4ff;
+  margin-bottom: 12px;
+}
+
+.letter-header p {
+  color: #aa92bc;
+  font-size: 12px;
+}
+
+.letter-body {
+  background: linear-gradient(145deg, #29153c, #20102f);
+  border: 1px solid #67477a66;
+  border-radius: 16px;
+  padding: clamp(23px, 6vw, 48px);
+  box-shadow: 0 20px 80px #0003;
+}
+
+.paragraph {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  line-height: 1.95;
+  color: #eee1f5;
+  margin-bottom: 28px;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .8s, transform .8s;
+}
+
+.paragraph.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.paragraph:first-child {
+  font-size: 19px;
+  color: #e8caff;
+}
+
+.final-message {
+  text-align: center;
+  margin-top: 55px;
+  padding-top: 40px;
+  border-top: 1px solid #76558b55;
+}
+
+.final-message .big-heart {
+  font-size: 38px;
+  animation: heartbeat 1.5s infinite;
+  display: inline-block;
+  margin-bottom: 20px;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+.final-message h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(27px, 7vw, 39px);
+  font-weight: 500;
+  color: #e6c5ff;
+  line-height: 1.4;
+  margin-bottom: 18px;
+}
+
+.final-message p {
+  color: #c9afd9;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.signature {
+  margin-top: 35px;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 23px;
+  color: #e9c9ff;
+}
+
+.footer {
+  text-align: center;
+  color: #806b91;
+  font-size: 10px;
+  margin-top: 35px;
+  letter-spacing: 2px;
+}
+
+@media(max-width:480px) {
+  .paragraph { font-size: 16px; }
+  .letter-body { padding: 25px 21px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<section class="screen" id="intro">
+
+  <div class="small-label">A little something for you</div>
+
+  <h1 class="intro-title">
+    For my favourite<br>
+    person, <span>Iffy.</span>
+  </h1>
+
+  <p class="intro-sub">Three years, countless memories, one favourite person.</p>
+
+  <div class="envelope" id="envelope">
+    <div class="env-back"></div>
+    <div class="env-paper">For you, baby 💜</div>
+    <div class="env-front"></div>
+    <div class="env-flap"></div>
+    <div class="heart-seal">♥</div>
+  </div>
+
+  <button class="open-btn" onclick="openLetter()">
+    Open your letter 💌
+  </button>
+
+  <p class="hint">Made with love, just for you.</p>
+
+</section>
+
+<section class="screen" id="letter">
+
+<div class="letter-wrap">
+
+  <div class="letter-header">
+    <div class="small-label">A letter from my heart</div>
+    <h1>Happy Birthday, Baby.</h1>
+    <p>To my favourite human in this whole universe 💜</p>
+  </div>
+
+  <div class="letter-body">
+
+    <p class="paragraph">
+      Hi Baby! Saying “I love you” would be mediocre after Three Years of Being my Favorite Person in this Whole Planet.
+    </p>
+
+    <p class="paragraph">
+      Let me explain what my “Love” for you means instead. It’s not just words. It’s the happiness I get when I see your “Good morning” texts every single morning. For some reason, you’ve never missed a day.
+    </p>
+
+    <p class="paragraph">
+      It’s the “thank you” and that cute excited face I get from you when I get you even the smallest thing like Chupa Chups😂 or that small Hollandia you really like😂 just agree on this… cos the big one’s too expensive and I won’t be buying it again 😂
+    </p>
+
+    <p class="paragraph">
+      It’s the way you roll my hair with your fingers when I lie on your breast cos I need your warmth and the way you push me away when I complain that you’re cutting all the strands of my hair off 😂
+    </p>
+
+    <p class="paragraph">
+      It’s the “Babyyyyyyy nauuuuu” when you’re asking for something that I’ll eventually end up giving you but I really just want to stress you about first 😂
+    </p>
+
+    <p class="paragraph">
+      It’s the “ABIOYE” 😂 when I’m moving funny and you’re warning me to get back in line. Cos for some reason. I get scared of you when I know I’ve offended you and you call me by my surname 😂 it’s why I’ve been misbehaving lesser and lesser every single year.
+    </p>
+
+    <p class="paragraph">
+      It’s the smile I get on my face when I come to see you at your place and I see you coming out your gate in that my big white shirt that you never stopped wearing for some reason 😂 in your small slippers and little shorts. You always look so cute when you come out like that.
+    </p>
+
+    <p class="paragraph">
+      It’s the cute angry look you give me when you ask me to get you something and I forget😂 cos you know I think about a lot of things and I forget things easily 😂 I’d deliberately forget one more time just to see that face again.
+    </p>
+
+    <p class="paragraph">
+      It’s the way you give me only one finger to hold when we’re walking together and I don’t agree with what you say 😂 or I don’t get you something you want 😂
+    </p>
+
+    <p class="paragraph">
+      It’s the way you motivate me to work hard and do better in life so I can take care of both of us 😂 always thinking of yourself Amaka!!! I know! I’d say something I’m working on and even if you don’t understand it, you’ll sit and listen and tell me I’m doing well and you’d encourage me every single time to do better and work harder no matter what it is and Omo… that teeny tiny support you give me goes a long way.
+    </p>
+
+    <p class="paragraph">
+      It’s also the way you cook for me😭 the secret ingredient in your food isn’t even the Maggi or the Salt or the Curry or the Thyme that you put too much in my fried rice that one time 😂 I’m still living with the trauma of gritting my teeth while eating that rice. The secret ingredient is Love 💜 and that’s why your food tastes better than the Nectar served to the Greek gods on Mount Olympus. As even I, feel God-like when I taste your carrot stew, or your Fried rice, or those random eggs you fry that look normal but are garnished to the teeth early in the morning.
+    </p>
+
+    <p class="paragraph">
+      See… Iffy, a universe where I’m not yours and you’re not mine, does not exist for I feel it deep down in my heart. That we’re meant to be in every variation.
+    </p>
+
+    <p class="paragraph">
+      I do not just merely “love you” Omojuwa Mary Mercy. For love itself cannot describe all I feel for you. Happy Birthday Baby 💜
+    </p>
+
+    <div class="final-message">
+      <div class="big-heart">💜</div>
+      <h2>In every universe,<br>it's always you.</h2>
+      <p>
+        Happy Birthday, my love.<br>
+        Here's to many more years of us.
+      </p>
+      <div class="signature">Forever yours. 💜</div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    MADE WITH LOVE · JUST FOR AMAKA
+  </div>
+
+</div>
+</section>
+
+<script>
+
+// Generate background stars
+const stars = document.getElementById('stars');
+
+for (let i = 0; i < 65; i++) {
+  const star = document.createElement('span');
+  star.className = 'star';
+  star.innerHTML = '✦';
+  star.style.left = Math.random() * 100 + '%';
+  star.style.top = Math.random() * 100 + '%';
+  star.style.fontSize = (Math.random() * 9 + 5) + 'px';
+  star.style.animationDelay = Math.random() * 4 + 's';
+  stars.appendChild(star);
+}
+
+// Open envelope and reveal letter
+function openLetter() {
+  const envelope = document.getElementById('envelope');
+  const intro = document.getElementById('intro');
+  const letter = document.getElementById('letter');
+
+  envelope.classList.add('open');
+
+  setTimeout(() => {
+    intro.style.opacity = '0';
+    intro.style.transform = 'translateY(-30px)';
+  }, 700);
+
+  setTimeout(() => {
+    intro.style.display = 'none';
+    letter.style.display = 'flex';
+    window.scrollTo(0, 0);
+
+    const paragraphs = document.querySelectorAll('.paragraph');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    paragraphs.forEach(p => observer.observe(p));
+
+    // Reveal the first paragraph immediately
+    paragraphs[0].classList.add('visible');
+
+  }, 1500);
+}
+
+</script>
+
+</body>
+</html>
